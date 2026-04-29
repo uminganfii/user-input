@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Form</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #00c6ff);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+
+.login-card {
+    background: #ffffff;
+    padding: 35px;
+    width: 340px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.login-card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+
+.input-group input {
+    width: 100%;
+    padding: 12px 45px 12px 12px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 6px rgba(102,126,234,0.4);
+    outline: none;
+}
+
+
+.password-box {
+    position: relative;
+}
+
+.toggle-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #667eea;
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-btn:hover {
+    text-decoration: underline;
+}
+
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea, #5a9cff);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.03);
+    opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+
+<form onsubmit="submitForm(event)">
+    <div class="login-card">
+        <h2>Login</h2>
+
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username">
+        </div>
+
+
+        <div class="input-group password-box">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+            <span class="toggle-btn" id="toggleBtn" onclick="togglePassword()">Show</span>
+        </div>
+
+
+        <button type="submit">Submit</button>
+    </div>
+</form>
+
+<script>
+
+function togglePassword() {
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("toggleBtn");
+
+    if (password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "Hide";
+    } else {
+        password.type = "password";
+        toggle.textContent = "Show";
+    }
+}
+
+
+function submitForm(event) {
+    event.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if (username === "" || password === "") {
+        alert("Please fill in both fields!");
+        return;
+    }
+
+    console.log("Username:", username);
+    console.log("Password:", password);
+
+    alert("Login successful!\nUsername: " + username);
+}
+</script>
+
+</body>
+</html>
